@@ -4,4 +4,10 @@
     align-items: center;
     font-size: 5rem;
     font-family: sans-serif;
+    flex-direction: column;
+}
+
+#countdown {
+    font-size: 1.25rem;
+    text-align: center;
 }
