@@ -1,4 +1,7 @@
 .container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -10,4 +13,44 @@
 #countdown {
     font-size: 1.25rem;
     text-align: center;
+}
+
+:root {
+    --evergreen: #174b3b;
+    --snow: #fffaf0;
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--evergreen);
+    color: #ffffff;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.7;
+    background-image:
+    radial-gradient(2px 2px at 40px 60px, var(--snow) 99%, transparent),
+    radial-gradient(3px 3px at 120px 150px, var(--snow) 99%, transparent),
+    radial-gradient(2px 2px at 200px 90px, var(--snow) 99%, transparent);
+    background-size: 250px 250px, 300px 300px, 350px 350px;
+    animation: snowfall 12s linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        background-position: 0 250px, 0 300px, 0 350px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+    animation: none;
+    }
 }
