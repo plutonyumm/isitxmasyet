@@ -15,8 +15,27 @@
     text-align: center;
 }
 
+#progress {
+    overflow: hidden;
+    width: 360px;
+    max-width: 80vw;
+    height: 14px;
+    border: 1px solid rgb(255 250 240 / 60%);
+    border-radius: 999px;
+    background: rgb(255 250 240 / 18%);
+}
+
+#progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--gold);
+    transition: width 0.5s linear;
+}
+
 :root {
     --evergreen: #174b3b;
+    --gold: #f3c969;
     --snow: #fffaf0;
 }
 
@@ -43,14 +62,63 @@ body::before {
     animation: snowfall 12s linear infinite;
 }
 
+#confetti {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.confetti-piece {
+    position: absolute;
+    display: block;
+    border-radius: 2px;
+    animation: confetti-fall linear infinite;
+}
+
+.confetti-piece:nth-child(4n + 1) {
+    background-color: #ff304f;
+}
+
+.confetti-piece:nth-child(4n + 2) {
+    background-color: #00e676;
+}
+
+.confetti-piece:nth-child(4n + 3) {
+    background-color: #ffdf00;
+}
+
+.confetti-piece:nth-child(4n) {
+    background-color: #ffffff;
+}
+
 @keyframes snowfall {
     to {
         background-position: 0 250px, 0 300px, 0 350px;
     }
 }
 
+@keyframes confetti-fall {
+    from {
+        transform: translateY(-15vh) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(115vh) rotate(720deg);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     body::before {
     animation: none;
+    }
+
+    .confetti-piece {
+        animation: none;
+    }
+
+    #progress-fill {
+        transition: none;
     }
 }
